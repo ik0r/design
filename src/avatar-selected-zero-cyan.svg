@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#22D3EE"/>
+  <g transform="translate(72.175,678.6) scale(2.45)" font-family="Bahnschrift, Arial, sans-serif" font-size="190" font-weight="700">
+    <text x="-11" y="0" fill="#081014">i</text>
+    <text x="43" y="0" fill="#081014">k</text>
+    <rect x="161" y="-152" width="109" height="168" rx="4" fill="#081014"/>
+    <text x="163.08" y="-0.42" fill="#22D3EE">0</text>
+    <text x="277" y="0" fill="#081014">r</text>
+  </g>
+</svg>
