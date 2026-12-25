@@ -11,7 +11,7 @@
   logo/banner-ik0r-paper.svg(.png)  暖纸底 banner
   logo/og-ik0r.svg(.png)            墨底分享卡
   logo/og-ik0r-paper.svg(.png)      暖纸底分享卡
-  logo/src/*.svg                    对应活字源（可编辑，不转曲）
+  logo/src/*.live.svg               对应活字源（可编辑，不转曲）
 """
 import os
 import sys
@@ -243,8 +243,8 @@ def main():
         # 转曲正式版写到 logo/
         with open(os.path.join(ROOT, name + ".svg"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(outlined)
-        # 活字源写到 logo/src/
-        with open(os.path.join(ROOT, "src", name + ".svg"), "w", encoding="utf-8", newline="\n") as fh:
+        # 活字源写到 logo/src/（*.live.svg）
+        with open(os.path.join(ROOT, "src", name + ".live.svg"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(live)
 
     print("社交图 SVG 生成完成：" + "、".join(n + ".svg" for n in outputs))

@@ -115,7 +115,7 @@
 | `ik0r`、`0`、`IK0R.COM`、`aka` | Bahnschrift（可变字重 700 / 500，wdth 100） | 实例化后转曲 |
 | `艾克` | Microsoft YaHei Bold（`msyhbd.ttc`） | 转曲 |
 
-所有正式 SVG **不含 `<text>`**，字形已由 fontTools 转为路径，任何机器打开都完全一致。`src/` 下的同名 SVG 是活字可编辑源（相同位置、相同颜色），改文案时改活字源再重生成。
+所有正式 SVG **不含 `<text>`**，字形已由 fontTools 转为路径，任何机器打开都完全一致。`src/` 下的 `*.live.svg` 是活字可编辑源（相同位置、相同颜色），与根目录转曲版同名对应；改文案时改活字源再重生成。
 
 ## 使用片段
 
@@ -154,7 +154,7 @@ GitHub 仓库分享预览：仓库 **Settings → General → Social preview →
 ├── og-ik0r{,-paper}.svg / .png                      分享卡      1280×640
 ├── favicon/                                        站点图标全套
 ├── src/
-│   ├── *.svg                                       活字可编辑源
+│   ├── *.live.svg                                  活字可编辑源（与根目录同名对应）
 │   ├── build_svg.py                                头像/字标/favicon 转曲生成
 │   ├── build_social.py                             banner/OG 转曲生成
 │   └── render_png.py                               SVG → PNG（Edge 无头）
@@ -176,7 +176,7 @@ python src/build_social.py   # 生成 banner、OG 的转曲 SVG 与活字源
 python src/render_png.py banner-ik0r.svg banner-ik0r-paper.svg og-ik0r.svg og-ik0r-paper.svg
 ```
 
-> 仅改文案时编辑 `src/*.svg`（活字版）；正式交付与外链请使用根目录下的转曲 SVG / PNG。
+> 仅改文案时编辑 `src/*.live.svg`（活字版）；正式交付与外链请使用根目录下的转曲 SVG / PNG。
 
 ## 关联
 

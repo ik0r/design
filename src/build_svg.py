@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""ik0r 标识生成器：把活字 SVG（src/）转成转曲（outline）SVG 并输出到 logo/。
+"""ik0r 标识生成器：把活字 SVG（src/*.live.svg）转成转曲（outline）SVG 并输出到 logo/。
 
 依赖：fontTools + Windows 自带字体 Bahnschrift（可变字重）与微软雅黑粗体。
 用法：python logo/src/build_svg.py
@@ -191,10 +191,11 @@ def main():
         ),
     }
 
-    for folder, mapping in ((".", {k: v[0] for k, v in {**variants, **marks}.items()}),
-                            ("src", {k: v[1] for k, v in {**variants, **marks}.items()})):
+    for folder, live, mapping in ((".", False, {k: v[0] for k, v in {**variants, **marks}.items()}),
+                                  ("src", True, {k: v[1] for k, v in {**variants, **marks}.items()})):
         for name, content in mapping.items():
-            with open(os.path.join(ROOT, folder, name), "w", encoding="utf-8") as fh:
+            out_name = name[:-4] + ".live.svg" if live else name
+            with open(os.path.join(ROOT, folder, out_name), "w", encoding="utf-8") as fh:
                 fh.write(content)
 
     with open(os.path.join(ROOT, "favicon", "favicon.svg"), "w", encoding="utf-8") as fh:
